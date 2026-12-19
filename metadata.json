@@ -1,0 +1,8 @@
+{
+  "name": "Division X",
+  "description": "Plataforma inteligente de divisão e gerenciamento de despesas compartilhadas",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

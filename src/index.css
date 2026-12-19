@@ -1,0 +1,107 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #050505;
+    color: #f4f4f5;
+    color-scheme: dark;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono, .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom sleek Noir scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+/* Print / PDF stylesheet */
+@media print {
+  @page {
+    margin: 14mm;
+    size: A4 portrait;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #09090b !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  body.printing-pix-modal .print-only {
+    display: none !important;
+  }
+
+  body.printing-pix-modal .print-pix-overlay {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    backdrop-filter: none !important;
+  }
+
+  body.printing-pix-modal .print-pix-card {
+    max-width: 100% !important;
+    max-height: none !important;
+    background: #ffffff !important;
+    color: #09090b !important;
+    border: 1px solid #d4d4d8 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  body.printing-pix-modal .print-pix-card * {
+    color: #09090b !important;
+    border-color: #d4d4d8 !important;
+    background-color: transparent !important;
+  }
+
+  .quick-split-printable,
+  .quick-split-printable * {
+    color: #09090b !important;
+    background-color: #ffffff !important;
+    border-color: #d4d4d8 !important;
+  }
+}
+
+.print-only {
+  display: none;
+}

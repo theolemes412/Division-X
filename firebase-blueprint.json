@@ -1,0 +1,499 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile and default Pix payout preferences, isolated per owner.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 0,
+          "maxLength": 150
+        },
+        "defaultPixKey": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 140
+        },
+        "defaultPixKeyType": {
+          "type": "string",
+          "enum": ["auto", "none", "cpf", "cnpj", "email", "phone", "random"]
+        },
+        "defaultPixBeneficiary": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "defaultPixCity": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "defaultPixKey",
+        "defaultPixKeyType",
+        "defaultPixBeneficiary",
+        "defaultPixCity",
+        "updatedAt"
+      ]
+    },
+    "Division": {
+      "title": "Division",
+      "description": "Independent shared expense division event or group.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "eventDate": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 32
+        },
+        "organizerName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "mainCategory": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "pixKey": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 140
+        },
+        "pixKeyType": {
+          "type": "string",
+          "enum": ["auto", "none", "cpf", "cnpj", "email", "phone", "random"]
+        },
+        "pixBeneficiary": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "pixCity": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "completed", "archived"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "name",
+        "description",
+        "eventDate",
+        "organizerName",
+        "mainCategory",
+        "pixKey",
+        "pixKeyType",
+        "pixBeneficiary",
+        "pixCity",
+        "notes",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Participant": {
+      "title": "Participant",
+      "description": "Member participating in a division.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "divisionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "internalCode": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 30
+        },
+        "pixKey": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 140
+        },
+        "pixKeyType": {
+          "type": "string",
+          "enum": ["auto", "none", "cpf", "cnpj", "email", "phone", "random"]
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "divisionId",
+        "name",
+        "internalCode",
+        "phone",
+        "pixKey",
+        "notes",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Custom or default expense category scoped to a division.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "divisionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "sortOrder": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "divisionId",
+        "name",
+        "sortOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Shared expense item stored with integer cents and division rule allocations.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "divisionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "categoryId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "unitAmountCents": {
+          "type": "integer"
+        },
+        "quantity": {
+          "type": "number"
+        },
+        "totalAmountCents": {
+          "type": "integer"
+        },
+        "expenseDate": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 32
+        },
+        "payerParticipantId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "ruleType": {
+          "type": "string",
+          "enum": [
+            "equal",
+            "consumption",
+            "selected",
+            "quantity",
+            "percentage",
+            "collective",
+            "custom",
+            "exempt",
+            "weighted",
+            "reimbursement"
+          ]
+        },
+        "allocations": {
+          "type": "object",
+          "description": "Map of participantId to numeric allocation value (qty, percentage, weight, or custom cents)."
+        },
+        "exemptMap": {
+          "type": "object",
+          "description": "Map of participantId to boolean indicating explicit exemption."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "divisionId",
+        "name",
+        "description",
+        "categoryId",
+        "unitAmountCents",
+        "quantity",
+        "totalAmountCents",
+        "expenseDate",
+        "payerParticipantId",
+        "notes",
+        "ruleType",
+        "allocations",
+        "exemptMap",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Recorded payment or reimbursement entry in integer cents.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "divisionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "participantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "amountCents": {
+          "type": "integer"
+        },
+        "paymentDate": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 32
+        },
+        "method": {
+          "type": "string",
+          "enum": ["pix", "cash", "transfer", "card", "other"]
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["confirmed", "reversed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "divisionId",
+        "participantId",
+        "amountCents",
+        "paymentDate",
+        "method",
+        "notes",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile and default Pix configuration."
+    },
+    "/divisions/{divisionId}": {
+      "schema": { "$ref": "#/entities/Division" },
+      "description": "Divisions owned by an authenticated user."
+    },
+    "/divisions/{divisionId}/participants/{participantId}": {
+      "schema": { "$ref": "#/entities/Participant" },
+      "description": "Participants belonging to a specific division."
+    },
+    "/divisions/{divisionId}/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Expense categories belonging to a specific division."
+    },
+    "/divisions/{divisionId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Expenses belonging to a specific division."
+    },
+    "/divisions/{divisionId}/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Payments recorded for participants within a division."
+    }
+  }
+}

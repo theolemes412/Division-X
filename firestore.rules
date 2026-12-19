@@ -1,0 +1,387 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Global Helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isDivisionOwner(divisionId) {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/divisions/$(divisionId)) &&
+        get(/databases/$(database)/documents/divisions/$(divisionId)).data.ownerId == request.auth.uid;
+    }
+
+    function isDivisionOwnerAfter(divisionId) {
+      return isSignedIn() &&
+        existsAfter(/databases/$(database)/documents/divisions/$(divisionId)) &&
+        getAfter(/databases/$(database)/documents/divisions/$(divisionId)).data.ownerId == request.auth.uid;
+    }
+
+    // --- Validation Blueprints ---
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'displayName', 'email', 'defaultPixKey',
+          'defaultPixKeyType', 'defaultPixBeneficiary', 'defaultPixCity', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid', 'displayName', 'email', 'defaultPixKey',
+          'defaultPixKeyType', 'defaultPixBeneficiary', 'defaultPixCity', 'updatedAt'
+        ]) &&
+        data.uid == userId &&
+        data.uid == request.auth.uid &&
+        data.displayName is string && data.displayName.size() <= 100 &&
+        data.email is string && data.email.size() <= 150 &&
+        data.defaultPixKey is string && data.defaultPixKey.size() <= 140 &&
+        data.defaultPixKeyType in ['auto', 'none', 'cpf', 'cnpj', 'email', 'phone', 'random'] &&
+        data.defaultPixBeneficiary is string && data.defaultPixBeneficiary.size() <= 100 &&
+        data.defaultPixCity is string && data.defaultPixCity.size() <= 40 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidDivision(data, divisionId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'name', 'description', 'eventDate', 'organizerName',
+          'mainCategory', 'pixKey', 'pixKeyType', 'pixBeneficiary', 'pixCity',
+          'notes', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'ownerId', 'name', 'description', 'eventDate', 'organizerName',
+          'mainCategory', 'pixKey', 'pixKeyType', 'pixBeneficiary', 'pixCity',
+          'notes', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.id == divisionId &&
+        data.ownerId is string && isValidId(data.ownerId) &&
+        data.ownerId == request.auth.uid &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.description is string && data.description.size() <= 500 &&
+        data.eventDate is string && data.eventDate.size() <= 32 &&
+        data.organizerName is string && data.organizerName.size() <= 100 &&
+        data.mainCategory is string && data.mainCategory.size() <= 80 &&
+        data.pixKey is string && data.pixKey.size() <= 140 &&
+        data.pixKeyType in ['auto', 'none', 'cpf', 'cnpj', 'email', 'phone', 'random'] &&
+        data.pixBeneficiary is string && data.pixBeneficiary.size() <= 100 &&
+        data.pixCity is string && data.pixCity.size() <= 40 &&
+        data.notes is string && data.notes.size() <= 1000 &&
+        data.status in ['active', 'completed', 'archived'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidParticipant(data, divisionId, participantId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'divisionId', 'name', 'internalCode',
+          'phone', 'pixKey', 'notes', 'active', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'ownerId', 'divisionId', 'name', 'internalCode',
+          'phone', 'pixKey', 'pixKeyType', 'notes', 'active', 'createdAt', 'updatedAt'
+        ]) &&
+        data.id == participantId &&
+        data.ownerId == request.auth.uid &&
+        data.divisionId == divisionId &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 100 &&
+        data.internalCode is string && data.internalCode.size() <= 40 &&
+        data.phone is string && data.phone.size() <= 30 &&
+        data.pixKey is string && data.pixKey.size() <= 140 &&
+        (!('pixKeyType' in data) || data.pixKeyType in ['auto', 'none', 'cpf', 'cnpj', 'email', 'phone', 'random']) &&
+        data.notes is string && data.notes.size() <= 500 &&
+        data.active is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCategory(data, divisionId, categoryId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'divisionId', 'name', 'sortOrder', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'ownerId', 'divisionId', 'name', 'sortOrder', 'createdAt', 'updatedAt'
+        ]) &&
+        data.id == categoryId &&
+        data.ownerId == request.auth.uid &&
+        data.divisionId == divisionId &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 60 &&
+        data.sortOrder is int && data.sortOrder >= 0 && data.sortOrder <= 10000 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidExpense(data, divisionId, expenseId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'divisionId', 'name', 'description', 'categoryId',
+          'unitAmountCents', 'quantity', 'totalAmountCents', 'expenseDate',
+          'payerParticipantId', 'notes', 'ruleType', 'allocations', 'exemptMap',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'ownerId', 'divisionId', 'name', 'description', 'categoryId',
+          'unitAmountCents', 'quantity', 'totalAmountCents', 'expenseDate',
+          'payerParticipantId', 'notes', 'ruleType', 'allocations', 'exemptMap',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.id == expenseId &&
+        data.ownerId == request.auth.uid &&
+        data.divisionId == divisionId &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.description is string && data.description.size() <= 500 &&
+        data.categoryId is string && data.categoryId.size() <= 128 &&
+        data.unitAmountCents is int && data.unitAmountCents >= 0 && data.unitAmountCents <= 1000000000 &&
+        data.quantity is number && data.quantity > 0 && data.quantity <= 1000000 &&
+        data.totalAmountCents is int && data.totalAmountCents >= 0 && data.totalAmountCents <= 1000000000 &&
+        data.expenseDate is string && data.expenseDate.size() <= 32 &&
+        data.payerParticipantId is string && data.payerParticipantId.size() <= 128 &&
+        data.notes is string && data.notes.size() <= 500 &&
+        data.ruleType in [
+          'equal', 'consumption', 'selected', 'quantity', 'percentage',
+          'collective', 'custom', 'exempt', 'weighted', 'reimbursement'
+        ] &&
+        data.allocations is map && data.allocations.size() <= 500 &&
+        data.exemptMap is map && data.exemptMap.size() <= 500 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidPayment(data, divisionId, paymentId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'divisionId', 'participantId', 'amountCents',
+          'paymentDate', 'method', 'notes', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'ownerId', 'divisionId', 'participantId', 'amountCents',
+          'paymentDate', 'method', 'notes', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.id == paymentId &&
+        data.ownerId == request.auth.uid &&
+        data.divisionId == divisionId &&
+        data.participantId is string && isValidId(data.participantId) &&
+        data.amountCents is int && data.amountCents > 0 && data.amountCents <= 1000000000 &&
+        data.paymentDate is string && data.paymentDate.size() <= 32 &&
+        data.method in ['pix', 'cash', 'transfer', 'card', 'other'] &&
+        data.notes is string && data.notes.size() <= 500 &&
+        data.status in ['confirmed', 'reversed'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // --- User Profiles (Strict PII Isolation) ---
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isVerifiedUser() &&
+        isValidId(userId) &&
+        isOwner(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(userId) &&
+        isOwner(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().uid == existing().uid &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'email', 'defaultPixKey', 'defaultPixKeyType',
+          'defaultPixBeneficiary', 'defaultPixCity', 'updatedAt'
+        ]) &&
+        incoming().updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    // --- Divisions ---
+    match /divisions/{divisionId} {
+      allow get: if isValidId(divisionId) && isSignedIn() && existing().ownerId == request.auth.uid;
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+
+      allow create: if isVerifiedUser() &&
+        isValidId(divisionId) &&
+        isValidDivision(incoming(), divisionId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser() &&
+        isValidId(divisionId) &&
+        existing().ownerId == request.auth.uid &&
+        isValidDivision(incoming(), divisionId) &&
+        incoming().id == existing().id &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'name', 'description', 'eventDate', 'organizerName', 'mainCategory',
+              'pixKey', 'pixKeyType', 'pixBeneficiary', 'pixCity', 'notes', 'updatedAt'
+            ]) &&
+            incoming().status == existing().status
+          ) ||
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isVerifiedUser() && isValidId(divisionId) && existing().ownerId == request.auth.uid;
+
+      // --- Subcollection: Participants ---
+      match /participants/{participantId} {
+        allow get: if isValidId(divisionId) && isValidId(participantId) && isDivisionOwner(divisionId);
+        allow list: if isSignedIn() && existing().ownerId == request.auth.uid && isDivisionOwner(divisionId);
+
+        allow create: if isVerifiedUser() &&
+          isValidId(divisionId) &&
+          isValidId(participantId) &&
+          isValidParticipant(incoming(), divisionId, participantId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          (isDivisionOwner(divisionId) || isDivisionOwnerAfter(divisionId));
+
+        allow update: if isVerifiedUser() &&
+          isValidId(divisionId) &&
+          isValidId(participantId) &&
+          isValidParticipant(incoming(), divisionId, participantId) &&
+          isDivisionOwner(divisionId) &&
+          incoming().id == existing().id &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().divisionId == existing().divisionId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'name', 'internalCode', 'phone', 'pixKey', 'pixKeyType', 'notes', 'active', 'updatedAt'
+            ]) ||
+            incoming().diff(existing()).affectedKeys().hasOnly(['active', 'updatedAt'])
+          );
+
+        allow delete: if isVerifiedUser() && isValidId(divisionId) && isValidId(participantId) && isDivisionOwner(divisionId);
+      }
+
+      // --- Subcollection: Categories ---
+      match /categories/{categoryId} {
+        allow get: if isValidId(divisionId) && isValidId(categoryId) && isDivisionOwner(divisionId);
+        allow list: if isSignedIn() && existing().ownerId == request.auth.uid && isDivisionOwner(divisionId);
+
+        allow create: if isVerifiedUser() &&
+          isValidId(divisionId) &&
+          isValidId(categoryId) &&
+          isValidCategory(incoming(), divisionId, categoryId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          (isDivisionOwner(divisionId) || isDivisionOwnerAfter(divisionId));
+
+        allow update: if isVerifiedUser() &&
+          isValidId(divisionId) &&
+          isValidId(categoryId) &&
+          isValidCategory(incoming(), divisionId, categoryId) &&
+          isDivisionOwner(divisionId) &&
+          incoming().id == existing().id &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().divisionId == existing().divisionId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['name', 'sortOrder', 'updatedAt']);
+
+        allow delete: if isVerifiedUser() && isValidId(divisionId) && isValidId(categoryId) && isDivisionOwner(divisionId);
+      }
+
+      // --- Subcollection: Expenses ---
+      match /expenses/{expenseId} {
+        allow get: if isValidId(divisionId) && isValidId(expenseId) && isDivisionOwner(divisionId);
+        allow list: if isSignedIn() && existing().ownerId == request.auth.uid && isDivisionOwner(divisionId);
+
+        allow create: if isVerifiedUser() &&
+          isValidId(divisionId) &&
+          isValidId(expenseId) &&
+          isValidExpense(incoming(), divisionId, expenseId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          (isDivisionOwner(divisionId) || isDivisionOwnerAfter(divisionId));
+
+        allow update: if isVerifiedUser() &&
+          isValidId(divisionId) &&
+          isValidId(expenseId) &&
+          isValidExpense(incoming(), divisionId, expenseId) &&
+          isDivisionOwner(divisionId) &&
+          incoming().id == existing().id &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().divisionId == existing().divisionId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'name', 'description', 'categoryId', 'unitAmountCents', 'quantity',
+              'totalAmountCents', 'expenseDate', 'payerParticipantId', 'notes',
+              'ruleType', 'allocations', 'exemptMap', 'updatedAt'
+            ]) ||
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'allocations', 'exemptMap', 'updatedAt'
+            ])
+          );
+
+        allow delete: if isVerifiedUser() && isValidId(divisionId) && isValidId(expenseId) && isDivisionOwner(divisionId);
+      }
+
+      // --- Subcollection: Payments ---
+      match /payments/{paymentId} {
+        allow get: if isValidId(divisionId) && isValidId(paymentId) && isDivisionOwner(divisionId);
+        allow list: if isSignedIn() && existing().ownerId == request.auth.uid && isDivisionOwner(divisionId);
+
+        allow create: if isVerifiedUser() &&
+          isValidId(divisionId) &&
+          isValidId(paymentId) &&
+          isValidPayment(incoming(), divisionId, paymentId) &&
+          incoming().status == 'confirmed' &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          (isDivisionOwner(divisionId) || isDivisionOwnerAfter(divisionId));
+
+        allow update: if isVerifiedUser() &&
+          isValidId(divisionId) &&
+          isValidId(paymentId) &&
+          isValidPayment(incoming(), divisionId, paymentId) &&
+          isDivisionOwner(divisionId) &&
+          existing().status != 'reversed' &&
+          incoming().id == existing().id &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().divisionId == existing().divisionId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'amountCents', 'paymentDate', 'method', 'notes', 'updatedAt'
+            ]) ||
+            (
+              incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes', 'updatedAt']) &&
+              incoming().status == 'reversed'
+            )
+          );
+
+        allow delete: if isVerifiedUser() && isValidId(divisionId) && isValidId(paymentId) && isDivisionOwner(divisionId);
+      }
+    }
+  }
+}

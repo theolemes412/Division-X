@@ -1,0 +1,987 @@
+estou enviando o favicon em anexo.
+# PROJETO: DIVISION X
+## Plataforma inteligente de divisão e gerenciamento de despesas compartilhadas
+
+**Slogan:** Split Smart. Pay Fair.
+
+Desenvolva uma aplicação web completa, funcional, interativa e responsiva chamada **Division X**, destinada a organizar, calcular, dividir e acompanhar despesas, contas, compras e custos compartilhados entre duas ou mais pessoas.
+
+O sistema deve permitir que os usuários criem diferentes eventos, grupos ou situações de divisão financeira, adicionem participantes, cadastrem despesas de diferentes tipos, definam regras de divisão personalizadas, acompanhem pagamentos e gerem cobranças individuais por Pix.
+
+O Division X deve ser uma evolução significativa do projeto de referência RachaPix, preservando suas funcionalidades existentes e aprimorando sua estrutura, experiência de uso, flexibilidade, segurança e capacidade de gerenciamento.
+
+**IMPORTANTE:** Não transforme o sistema em um simples protótipo visual. Todas as funcionalidades apresentadas neste documento devem ser implementadas e funcionar de verdade.
+
+---
+
+# 1. IDENTIDADE VISUAL E DESIGN
+
+O projeto deve ter uma identidade visual própria, chamada exclusivamente **Division X**.
+
+Não utilize o nome RachaPix na interface, no código visível ao usuário, nos títulos ou na identidade da aplicação. Ele serve somente como referência funcional.
+
+### Direção visual
+
+Utilize uma estética Noir, minimalista, sofisticada e moderna, inspirada em plataformas financeiras premium e softwares SaaS profissionais.
+
+**Paleta obrigatória:**
+- Preto: cor principal de fundo.
+- Branco: textos principais e elementos de destaque.
+- Cinza-escuro: superfícies, painéis e cartões.
+- Cinza-médio: bordas, divisórias e elementos secundários.
+- Cinza-claro: informações auxiliares e textos de menor destaque.
+
+Não utilizar cores vibrantes como identidade principal. Evitar gradientes coloridos, efeitos exagerados e elementos visuais desnecessários.
+
+### Características visuais
+
+- Interface limpa, elegante e profissional.
+- Tipografia moderna, legível e bem hierarquizada.
+- Ícones monocromáticos em SVG ou Lucide.
+- Bordas discretas e cantos suavemente arredondados.
+- Sombras sutis e profundidade visual moderada.
+- Animações rápidas e suaves.
+- Transições entre telas e modais.
+- Feedback visual para todas as ações.
+- Botões com estados de hover, foco, carregamento e desabilitado.
+- Hierarquia visual clara para valores, totais, participantes e pagamentos.
+
+A interface deve transmitir organização, confiança, simplicidade e precisão financeira.
+
+### Responsividade
+
+O sistema deve funcionar perfeitamente em:
+- Computadores.
+- Notebooks.
+- Tablets.
+- Smartphones Android e iOS.
+
+Adote uma abordagem mobile-first. Em telas pequenas, reorganize menus, tabelas, cartões, formulários e controles sem comprometer a usabilidade.
+
+---
+
+# 2. CONCEITO E ORGANIZAÇÃO DO SISTEMA
+
+O Division X deve funcionar como um gerenciador de divisões financeiras.
+
+O usuário poderá criar diferentes divisões independentes, por exemplo:
+
+- Conta de restaurante.
+- Aluguel de imóvel.
+- Contas de água, luz e internet.
+- Viagem entre amigos.
+- Hospedagem.
+- Compras coletivas.
+- Churrascos e festas.
+- Assinaturas compartilhadas.
+- Despesas de república.
+- Transporte e combustível.
+- Presentes em grupo.
+- Compras de supermercado.
+- Despesas de trabalho.
+- Projetos compartilhados.
+- Qualquer outra situação que envolva custos divididos entre pessoas.
+
+Não limite o sistema a alimentos, bebidas ou eventos.
+
+O usuário deve conseguir criar uma divisão para qualquer finalidade, sem precisar escolher uma categoria predefinida obrigatória.
+
+### Estrutura principal
+
+A aplicação deverá possuir:
+
+1. Dashboard principal.
+2. Gerenciamento de divisões.
+3. Cadastro de participantes.
+4. Gerenciamento de despesas e produtos.
+5. Sistema de regras de divisão.
+6. Matriz de consumo e participação.
+7. Painel de resultados e cálculos.
+8. Gerenciamento de pagamentos.
+9. Integração com Pix.
+10. Compartilhamento via WhatsApp.
+11. Histórico de divisões.
+12. Importação e exportação de dados.
+13. Relatórios e impressão.
+14. Configurações.
+
+Organize as funcionalidades para que o usuário encontre facilmente o que precisa, sem sobrecarregar a tela.
+
+---
+
+# 3. DASHBOARD PRINCIPAL
+
+Crie uma página inicial com aparência de painel financeiro profissional.
+
+Apresente informações resumidas, como:
+
+- Quantidade de divisões criadas.
+- Total de despesas registradas.
+- Total já pago.
+- Total pendente.
+- Quantidade de participantes.
+- Divisões recentes.
+
+Inclua um botão principal de destaque:
+
+**+ Nova divisão**
+
+Também disponibilize acesso às divisões existentes.
+
+Cada divisão deverá aparecer em um cartão contendo:
+- Nome da divisão.
+- Descrição, se houver.
+- Data de criação ou evento.
+- Quantidade de participantes.
+- Valor total.
+- Situação dos pagamentos.
+- Botão para abrir.
+- Opções para editar, duplicar ou excluir.
+
+Adicione filtros para:
+- Todas.
+- Em andamento.
+- Concluídas.
+- Com pagamentos pendentes.
+
+O dashboard deve facilitar a identificação rápida da situação financeira geral.
+
+---
+
+# 4. CRIAÇÃO E CONFIGURAÇÃO DE UMA DIVISÃO
+
+Ao clicar em "Nova divisão", abra uma interface intuitiva para criar um novo espaço de gerenciamento de despesas.
+
+Campos disponíveis:
+
+- Nome da divisão.
+- Descrição.
+- Data.
+- Responsável ou organizador.
+- Categoria principal opcional.
+- Chave Pix do responsável.
+- Nome do beneficiário Pix.
+- Observações.
+
+O usuário não deve ser obrigado a preencher todos os campos.
+
+A divisão deve ser independente das demais, com seus próprios participantes, despesas, regras, pagamentos e configurações.
+
+Permita:
+- Salvar.
+- Editar.
+- Duplicar.
+- Arquivar.
+- Excluir mediante confirmação.
+
+A duplicação deve permitir reaproveitar participantes, categorias e configurações de uma divisão anterior, sem copiar automaticamente pagamentos realizados.
+
+---
+
+# 5. GERENCIAMENTO DE PARTICIPANTES
+
+O usuário poderá adicionar quantas pessoas forem necessárias.
+
+O sistema deve suportar grupos pequenos e grandes, incluindo 50, 100 ou mais participantes.
+
+Cada participante deverá possuir:
+
+- Nome.
+- Identificador interno.
+- Telefone opcional.
+- Chave Pix individual opcional.
+- Observações.
+- Situação de participação.
+- Total de despesas atribuídas.
+- Total já pago.
+- Saldo pendente.
+
+Funcionalidades:
+
+- Adicionar participante.
+- Editar participante.
+- Excluir participante.
+- Duplicar cadastro.
+- Pesquisar por nome.
+- Ordenar alfabeticamente.
+- Importar lista de participantes por CSV.
+- Selecionar vários participantes simultaneamente.
+- Marcar participante como ativo ou inativo.
+- Visualizar individualmente os gastos e pagamentos.
+
+A exclusão de um participante que já tenha despesas ou pagamentos associados deve exigir confirmação e apresentar as consequências da operação.
+
+Permita também adicionar participantes diretamente durante o cadastro de despesas.
+
+---
+
+# 6. CATEGORIAS E DESPESAS PERSONALIZADAS
+
+Essa é uma das funcionalidades mais importantes do Division X.
+
+O usuário deve poder cadastrar praticamente qualquer tipo de despesa.
+
+Não restrinja o sistema a categorias fixas.
+
+### Categorias iniciais sugeridas
+
+- Alimentação.
+- Bebidas.
+- Moradia.
+- Contas domésticas.
+- Transporte.
+- Hospedagem.
+- Compras.
+- Lazer.
+- Assinaturas.
+- Serviços.
+- Presentes.
+- Viagens.
+- Outros.
+
+O usuário poderá criar suas próprias categorias.
+
+### Gerenciamento de categorias
+
+Permita:
+- Criar categorias.
+- Editar nomes.
+- Excluir categorias.
+- Reordenar.
+- Pesquisar.
+- Associar despesas.
+
+### Cadastro de despesas
+
+Cada despesa deverá possuir:
+
+- Nome.
+- Descrição opcional.
+- Categoria.
+- Valor unitário.
+- Quantidade.
+- Valor total.
+- Data.
+- Responsável pelo pagamento.
+- Participantes envolvidos.
+- Observações.
+- Regra de divisão.
+
+Exemplos:
+
+Uma conta de internet de R$ 120,00 pode ser dividida igualmente entre quatro moradores.
+
+Uma compra de supermercado de R$ 300,00 pode ser dividida entre três pessoas.
+
+Uma viagem pode conter combustível, hospedagem, alimentação e pedágios, cada um com sua própria regra de divisão.
+
+Uma assinatura mensal pode ser dividida apenas entre os usuários que utilizam o serviço.
+
+Um presente coletivo pode ser dividido entre todos os participantes, exceto a pessoa presenteada.
+
+O sistema deverá permitir cadastrar despesas sem limite artificial de quantidade.
+
+---
+
+# 7. SISTEMA AVANÇADO DE DIVISÃO DE DESPESAS
+
+Cada despesa deverá possuir uma regra de distribuição independente.
+
+O usuário poderá escolher como aquele custo será dividido.
+
+### Método 1 — Divisão igualitária
+
+Divide o valor igualmente entre todos os participantes selecionados.
+
+Exemplo:
+
+R$ 200,00 entre 4 pessoas = R$ 50,00 para cada.
+
+### Método 2 — Divisão por consumo individual
+
+O valor será atribuído conforme a quantidade consumida por cada participante.
+
+Exemplo:
+
+Uma pessoa consumiu 3 unidades, outra 2 e outra 1. A cobrança será proporcional ao consumo.
+
+### Método 3 — Participantes selecionados
+
+Permite selecionar manualmente quem participará daquela despesa.
+
+Exemplo:
+
+Uma conta de R$ 150,00 será dividida somente entre três pessoas de um grupo com seis integrantes.
+
+### Método 4 — Divisão por quantidade
+
+Permite estabelecer cotas ou quantidades individuais.
+
+Exemplo:
+
+Uma compra de 10 unidades será distribuída conforme a quantidade atribuída a cada participante.
+
+### Método 5 — Divisão percentual
+
+O usuário define a porcentagem que cada participante deverá pagar.
+
+Exemplo:
+
+- Participante A: 40%.
+- Participante B: 30%.
+- Participante C: 20%.
+- Participante D: 10%.
+
+A soma das porcentagens deverá ser validada.
+
+### Método 6 — Despesa coletiva
+
+Distribui automaticamente um custo entre todos os participantes ou entre um grupo selecionado.
+
+### Método 7 — Valores personalizados
+
+Permite determinar manualmente quanto cada participante deverá pagar.
+
+### Método 8 — Isenção de participantes
+
+Permite excluir pessoas de uma despesa específica sem removê-las da divisão.
+
+### Método 9 — Divisão por cotas ponderadas
+
+Permite definir pesos diferentes para participantes.
+
+Exemplo:
+
+- Pessoa A: 2 cotas.
+- Pessoa B: 1 cota.
+- Pessoa C: 1 cota.
+
+O valor será distribuído proporcionalmente às cotas.
+
+### Método 10 — Pagador e reembolso
+
+Permite registrar quem efetivamente pagou uma despesa e calcular quanto os demais participantes devem reembolsar a essa pessoa.
+
+O sistema deve diferenciar claramente:
+- Quem pagou a conta originalmente.
+- Quem participou da despesa.
+- Quanto cada pessoa deve.
+- Quanto cada pessoa já reembolsou.
+
+### Regras importantes
+
+Cada despesa poderá utilizar uma regra diferente, independentemente das outras.
+
+O sistema deve permitir editar a regra posteriormente e recalcular os valores.
+
+Não permita que uma despesa seja distribuída silenciosamente de maneira incorreta. Sempre apresente uma prévia do resultado antes de confirmar alterações importantes.
+
+---
+
+# 8. MATRIZ DE CONSUMO E PARTICIPAÇÃO
+
+Implemente uma funcionalidade visual chamada **Matriz de Divisão**.
+
+Ela deverá permitir visualizar e editar a participação de várias pessoas em diversas despesas simultaneamente.
+
+### Estrutura
+
+- Linhas: despesas ou produtos.
+- Colunas: participantes.
+- Células: quantidade, cota ou participação individual.
+
+Exemplo:
+
+| Despesa | João | Pedro | Lucas | Ana |
+|---|---:|---:|---:|---:|
+| Carne | 2 | 1 | 2 | 1 |
+| Bebidas | 3 | 2 | 0 | 1 |
+| Transporte | 1 | 1 | 1 | 1 |
+| Hospedagem | 1 | 1 | 1 | 0 |
+
+O sistema deverá recalcular automaticamente os valores individuais conforme os dados inseridos e a regra de cada despesa.
+
+### Interações
+
+- Editar células diretamente.
+- Aumentar ou diminuir quantidades.
+- Inserir valores personalizados.
+- Marcar participantes como isentos.
+- Adicionar despesas.
+- Adicionar participantes.
+- Visualizar subtotais.
+- Visualizar totais individuais.
+
+A matriz deverá possuir rolagem horizontal em dispositivos móveis, sem perder a identificação das linhas e colunas.
+
+A matriz, a visualização por participante e a visualização por despesa devem utilizar os mesmos dados. Não crie sistemas de cálculo independentes que possam produzir resultados divergentes.
+
+---
+
+# 9. VISUALIZAÇÃO INDIVIDUAL DOS PARTICIPANTES
+
+Além da matriz, disponibilize uma área para consultar cada participante individualmente.
+
+Ao abrir uma pessoa, apresente:
+
+- Nome.
+- Total de despesas atribuídas.
+- Despesas em que participou.
+- Quantidades consumidas.
+- Valor individual por despesa.
+- Valor já pago.
+- Valor pendente.
+- Histórico de pagamentos.
+
+Exiba uma lista detalhada, permitindo entender exatamente de onde veio cada cobrança.
+
+Inclua um resumo visual:
+
+**Total devido: R$ 000,00**
+
+**Total pago: R$ 000,00**
+
+**Saldo pendente: R$ 000,00**
+
+Disponibilize acesso à cobrança Pix individual e ao compartilhamento pelo WhatsApp.
+
+---
+
+# 10. PAINEL DE RESULTADOS E CÁLCULOS
+
+Crie uma página de resultados com visualização clara e organizada.
+
+Apresente:
+
+- Total geral das despesas.
+- Total por categoria.
+- Total por despesa.
+- Quantidade de participantes.
+- Valor atribuído a cada participante.
+- Total pago.
+- Total pendente.
+- Despesas sem distribuição.
+- Despesas ainda não quitadas.
+
+Utilize cartões, tabelas e gráficos discretos, sempre respeitando a identidade Noir.
+
+### Detalhamento dos cálculos
+
+O usuário deve conseguir visualizar como cada valor foi calculado.
+
+Exemplo:
+
+Despesa: Hospedagem.
+
+Valor total: R$ 600,00.
+
+Participantes: 4.
+
+Regra: divisão igualitária.
+
+Resultado:
+- João: R$ 150,00.
+- Pedro: R$ 150,00.
+- Lucas: R$ 150,00.
+- Ana: R$ 150,00.
+
+Quando houver diferentes regras, apresente o cálculo correspondente.
+
+O usuário não deve precisar confiar cegamente no resultado: deve ser possível verificar a origem de cada cobrança.
+
+---
+
+# 11. SISTEMA DE PAGAMENTOS
+
+Implemente um sistema completo para acompanhar o pagamento das despesas individuais.
+
+Cada participante deverá possuir uma situação financeira.
+
+Status disponíveis:
+
+- Pendente.
+- Parcialmente pago.
+- Pago.
+- Em atraso, quando aplicável.
+
+Permita:
+
+- Marcar pagamento como realizado.
+- Registrar pagamento parcial.
+- Registrar valor recebido.
+- Informar data.
+- Adicionar observação.
+- Editar ou estornar um lançamento mediante confirmação.
+- Consultar histórico.
+
+Exemplo:
+
+Uma pessoa deve R$ 100,00.
+
+Ela paga R$ 60,00.
+
+O sistema deverá atualizar:
+- Valor devido: R$ 100,00.
+- Valor pago: R$ 60,00.
+- Saldo pendente: R$ 40,00.
+- Status: Parcialmente pago.
+
+Não considere uma pessoa totalmente paga enquanto existir saldo pendente.
+
+Apresente indicadores de:
+- Total recebido.
+- Total a receber.
+- Total em aberto.
+- Percentual de pagamentos concluídos.
+
+Os lançamentos devem ser vinculados corretamente ao participante e à divisão correspondente.
+
+---
+
+# 12. INTEGRAÇÃO COM PIX
+
+O Pix deverá ser uma funcionalidade importante do Division X.
+
+Permita cadastrar a chave Pix do responsável por receber os pagamentos.
+
+Tipos de chave:
+- CPF.
+- CNPJ.
+- E-mail.
+- Telefone.
+- Chave aleatória.
+
+Permita gerar cobranças individuais conforme o valor devido por cada participante.
+
+### Funcionalidades
+
+- Gerar QR Code Pix.
+- Gerar código Pix Copia e Cola.
+- Exibir nome do beneficiário.
+- Exibir valor da cobrança.
+- Copiar código com um clique.
+- Compartilhar cobrança.
+- Imprimir cobrança, se necessário.
+
+A cobrança deve utilizar o padrão BR Code/Pix e ser compatível com os aplicativos bancários.
+
+O QR Code deverá conter os dados corretos do beneficiário e o valor correspondente.
+
+**Importante:** gerar um QR Code não significa que o pagamento foi realizado. O sistema deverá distinguir geração de cobrança, registro manual de pagamento e confirmação bancária real.
+
+Não exiba pagamentos como confirmados automaticamente sem integração legítima com uma instituição ou provedor de pagamentos que forneça essa confirmação.
+
+Quando não existir integração bancária, o status deverá ser atualizado manualmente.
+
+O sistema também deve validar os dados necessários antes de gerar uma cobrança.
+
+---
+
+# 13. COMPARTILHAMENTO VIA WHATSAPP
+
+Implemente compartilhamento de informações usando a API de links do WhatsApp.
+
+Disponibilize:
+
+### Compartilhamento geral
+
+Um resumo da divisão contendo:
+- Nome.
+- Valor total.
+- Quantidade de participantes.
+- Valor individual, quando aplicável.
+- Situação geral.
+
+### Compartilhamento individual
+
+Uma mensagem personalizada contendo:
+- Nome do participante.
+- Valor devido.
+- Valor pago.
+- Saldo pendente.
+- Identificação da divisão.
+- Código Pix Copia e Cola, quando disponível.
+
+Permita que o usuário copie a mensagem ou abra diretamente o WhatsApp.
+
+Prepare mensagens claras e organizadas, sem informações desnecessárias.
+
+---
+
+# 14. HISTÓRICO E GERENCIAMENTO DE DIVISÕES
+
+Todas as divisões deverão ser armazenadas independentemente.
+
+O usuário poderá consultar divisões antigas e verificar seus resultados.
+
+Implemente:
+- Criar divisão.
+- Abrir divisão.
+- Editar divisão.
+- Duplicar divisão.
+- Arquivar divisão.
+- Excluir divisão.
+- Pesquisar pelo nome.
+- Filtrar por período.
+- Ordenar por data ou valor.
+
+Ao duplicar uma divisão, permita escolher quais informações serão reaproveitadas.
+
+Preserve o histórico de pagamentos e despesas das divisões antigas, evitando que alterações em uma divisão modifiquem outra.
+
+---
+
+# 15. IMPORTAÇÃO E EXPORTAÇÃO
+
+Implemente ferramentas para importar e exportar os dados.
+
+### CSV
+
+Permita:
+- Importar participantes.
+- Importar despesas.
+- Exportar participantes.
+- Exportar despesas.
+- Exportar resultados individuais.
+- Exportar pagamentos.
+
+Durante a importação, apresente uma prévia dos dados e permita validar ou cancelar antes de gravar.
+
+### JSON
+
+Permita criar um backup completo de uma divisão ou de toda a aplicação em JSON.
+
+Implemente restauração de backups, com validação dos dados antes da substituição ou inclusão.
+
+### PDF
+
+Permita gerar relatórios em PDF contendo:
+- Nome da divisão.
+- Participantes.
+- Despesas.
+- Regras de divisão.
+- Totais individuais.
+- Pagamentos.
+- Saldos pendentes.
+
+Inclua uma versão apropriada para impressão.
+
+---
+
+# 16. EXPERIÊNCIA DO USUÁRIO (UI/UX)
+
+A aplicação deverá ser extremamente intuitiva.
+
+Mesmo com muitas funcionalidades, o usuário não pode sentir que está utilizando um sistema complexo.
+
+### Navegação
+
+Organize as principais áreas em um menu simples e consistente.
+
+Sugestão:
+
+- Visão geral.
+- Participantes.
+- Despesas.
+- Matriz de divisão.
+- Resultados.
+- Pagamentos.
+- Configurações.
+
+Em dispositivos móveis, utilize uma navegação adaptada, como menu lateral recolhível ou navegação inferior, conforme o espaço disponível.
+
+### Formulários
+
+- Utilize campos bem identificados.
+- Agrupe informações relacionadas.
+- Mostre apenas opções relevantes para a regra de divisão escolhida.
+- Utilize valores monetários formatados em Real brasileiro.
+- Apresente exemplos e pequenas explicações quando necessário.
+- Evite formulários excessivamente longos.
+
+### Interatividade
+
+Implemente:
+- Atualização automática dos cálculos.
+- Autosave.
+- Modais para operações importantes.
+- Confirmação antes de excluir dados.
+- Toasts de sucesso e erro.
+- Indicadores de carregamento.
+- Busca e filtros instantâneos.
+- Botões de copiar.
+- Seleção múltipla.
+- Edição rápida.
+- Animações discretas.
+
+Sempre forneça feedback visual após uma ação.
+
+### Prevenção de erros
+
+- Não permita valores negativos indevidos.
+- Valide campos obrigatórios.
+- Verifique se as porcentagens totalizam 100%.
+- Evite duplicação acidental de pagamentos.
+- Avise quando uma despesa não estiver completamente distribuída.
+- Preserve os dados caso ocorra erro de conexão.
+- Confirme operações destrutivas.
+
+### Facilidade de entendimento
+
+Use linguagem simples e direta.
+
+Não apresente termos técnicos financeiros sem explicação.
+
+Sempre que possível, mostre exemplos de como uma regra de divisão funciona antes de aplicá-la.
+
+---
+
+# 17. ARQUITETURA E TECNOLOGIAS
+
+O sistema deverá ser desenvolvido utilizando tecnologias compatíveis com hospedagem compartilhada.
+
+### Tecnologias recomendadas
+
+- HTML5.
+- CSS3.
+- JavaScript.
+- PHP.
+- JSON para armazenamento de dados.
+
+**Não utilizar SQL, MySQL, PostgreSQL ou qualquer banco de dados relacional.**
+
+O projeto será hospedado temporariamente no InfinityFree, portanto deve funcionar nesse ambiente sem exigir serviços de servidor que não estejam normalmente disponíveis em hospedagem compartilhada.
+
+### Armazenamento
+
+Utilize arquivos JSON para armazenar:
+- Divisões.
+- Participantes.
+- Categorias.
+- Despesas.
+- Regras de distribuição.
+- Pagamentos.
+- Configurações.
+- Histórico.
+
+Organize os dados de forma estruturada, com identificadores únicos e relacionamentos consistentes.
+
+Não misture os dados de divisões diferentes.
+
+### Organização dos arquivos
+
+Crie uma estrutura de diretórios clara e modular.
+
+Sugestão:
+
+/division-x
+│
+├── index.php
+├── favicon.png
+├── manifest.json
+│
+├── /assets
+│   ├── /css
+│   ├── /js
+│   ├── /icons
+│   └── /images
+│
+├── /api
+│   ├── divisions.php
+│   ├── participants.php
+│   ├── expenses.php
+│   ├── calculations.php
+│   ├── payments.php
+│   ├── pix.php
+│   ├── import.php
+│   └── export.php
+│
+├── /data
+│   ├── divisions.json
+│   ├── participants.json
+│   ├── expenses.json
+│   ├── payments.json
+│   └── settings.json
+│
+└── /includes
+    ├── config.php
+    ├── functions.php
+    ├── calculations.php
+    └── security.php
+
+Essa estrutura é uma sugestão. Pode ser adaptada para garantir melhor organização e compatibilidade.
+
+**Atenção à segurança:** a pasta de dados não deve permitir acesso público direto. Configure regras de proteção adequadas para impedir que os arquivos JSON sejam baixados por visitantes. Se necessário, armazene os dados fora da pasta pública, desde que a hospedagem permita.
+
+---
+
+# 18. SEGURANÇA E INTEGRIDADE DOS DADOS
+
+Implemente:
+
+- Validação de dados no PHP.
+- Validação complementar no JavaScript.
+- Proteção contra XSS.
+- Proteção contra CSRF nas operações sensíveis.
+- Controle de acesso às operações administrativas.
+- Sanitização das entradas.
+- Proteção dos arquivos JSON.
+- Tratamento de erros.
+- Bloqueio de escrita concorrente nos arquivos.
+- Identificadores únicos.
+- Backups.
+- Prevenção contra corrupção dos dados.
+
+Não armazene informações secretas no JavaScript público.
+
+Não confie apenas nas validações do navegador.
+
+As operações financeiras devem ser calculadas ou verificadas no servidor.
+
+---
+
+# 19. PRECISÃO DOS CÁLCULOS FINANCEIROS
+
+Essa parte é crítica.
+
+Todos os valores monetários deverão ser armazenados e processados em centavos inteiros, evitando erros de arredondamento causados por números decimais.
+
+Exemplo:
+
+R$ 15,99 deverá ser armazenado como 1599 centavos.
+
+O sistema deverá:
+
+- Calcular valores com precisão.
+- Distribuir restos de centavos corretamente.
+- Garantir que a soma das cobranças individuais corresponda ao valor total distribuído.
+- Impedir cobranças acima do valor permitido.
+- Identificar valores não distribuídos.
+- Validar percentuais e quantidades.
+- Recalcular os valores após alterações.
+- Preservar o histórico de pagamentos.
+- Diferenciar valores pagos, devidos e pendentes.
+
+Exemplo de arredondamento:
+
+R$ 100,00 dividido igualmente entre três pessoas não deve gerar uma diferença financeira.
+
+Distribua os centavos restantes de maneira determinística, garantindo que a soma final seja exatamente R$ 100,00.
+
+Os cálculos deverão funcionar corretamente com grupos grandes e diversas regras de divisão simultâneas.
+
+---
+
+# 20. DESEMPENHO E ORGANIZAÇÃO
+
+Mesmo com muitas funcionalidades, a aplicação deve ser rápida.
+
+Implemente:
+
+- Carregamento eficiente.
+- Atualizações sem recarregar a página inteira.
+- Debounce em campos de edição.
+- Evitar requisições desnecessárias.
+- Paginação ou carregamento progressivo para listas grandes.
+- Pesquisa eficiente.
+- Manipulação otimizada dos dados.
+- Controle de concorrência nas gravações.
+
+Evite criar uma única página gigantesca e desorganizada.
+
+Organize o JavaScript, CSS e PHP em módulos com responsabilidades claras.
+
+---
+
+# 21. FUNCIONALIDADES QUE NÃO DEVEM SER REMOVIDAS
+
+Preserve as características úteis do projeto de referência e implemente suas melhorias:
+
+- Modos de divisão diferentes.
+- Divisão de despesas gerais.
+- Divisão de despesas específicas entre determinados participantes.
+- Descontos ou diferenças de participação.
+- Configuração do Pix.
+- Geração de QR Code.
+- Código Pix Copia e Cola.
+- Compartilhamento via WhatsApp.
+- Atualização automática dos resultados.
+- Resumo de valores individuais.
+- Interface de fácil utilização.
+- Feedback visual das operações.
+
+O antigo modelo de divisão entre alimentação e bebidas deve continuar sendo possível como um caso específico dentro do novo sistema.
+
+A funcionalidade de desconto para pessoas que não participam de determinada despesa também deve ser preservada como uma configuração de divisão personalizada, e não como uma regra exclusiva de churrasco.
+
+Não elimine funcionalidades antigas apenas para simplificar a implementação. Incorpore-as à arquitetura ampliada do Division X.
+
+---
+
+# 22. ENTREGA FINAL
+
+Entregue um projeto completo, organizado e pronto para hospedagem.
+
+Não entregue apenas telas demonstrativas, pseudocódigo ou funções incompletas.
+
+Todos os botões e recursos visíveis deverão funcionar.
+
+A entrega deverá incluir:
+
+1. Todos os arquivos HTML, CSS, JavaScript e PHP necessários.
+2. Arquivos JSON iniciais.
+3. Estrutura completa de pastas.
+4. Identidade visual Division X.
+5. Favicon.
+6. Sistema funcional de cálculos.
+7. Sistema de gerenciamento de despesas.
+8. Sistema de participantes.
+9. Matriz de divisão.
+10. Sistema de pagamentos.
+11. Integração Pix, dentro dos limites técnicos disponíveis.
+12. Compartilhamento via WhatsApp.
+13. Importação e exportação.
+14. Histórico.
+15. Relatórios.
+16. Layout responsivo.
+17. Proteção dos dados.
+
+Inclua instruções de instalação e configuração no InfinityFree, explicando:
+
+- Quais arquivos devem ser enviados.
+- Como configurar os diretórios.
+- Como proteger a pasta de dados.
+- Como inicializar os arquivos JSON.
+- Como configurar o Pix.
+- Como realizar backups.
+- Quais limitações dependem da hospedagem.
+
+Caso algum recurso dependa de API externa, credenciais, integração bancária ou serviço adicional, explique claramente a dependência e implemente uma alternativa funcional quando possível.
+
+---
+
+# 24. PRINCÍPIO FUNDAMENTAL DO DIVISION X
+
+O Division X deve ser uma ferramenta que qualquer pessoa consiga entender e utilizar rapidamente.
+
+Apesar de possuir cálculos avançados e muitas possibilidades, a experiência precisa continuar simples.
+
+O usuário deve conseguir:
+
+1. Criar uma divisão.
+2. Adicionar participantes.
+3. Cadastrar despesas.
+4. Escolher como cada despesa será dividida.
+5. Visualizar automaticamente quanto cada pessoa deve.
+6. Acompanhar quem pagou e quem ainda deve.
+7. Gerar cobranças Pix.
+8. Compartilhar os resultados.
+
+Tudo isso com o mínimo possível de etapas.
+
+**Priorize funcionalidade real, precisão financeira, facilidade de uso, organização, desempenho e uma interface Noir de qualidade profissional.**
+
+O resultado final deve parecer um produto SaaS financeiro moderno, e não um formulário simples ou uma planilha convertida em site.
+
+**DIVISION X — SPLIT SMART. PAY FAIR.**
+
